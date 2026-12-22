@@ -7,7 +7,7 @@ Updated monthly, about a month after each month ends (see Upkeep).
 - **Germany has passed its 2023 peak.** New home loans there reached 4.3% in October 2026, the highest since 2009. It is the only country where the rate is now above its 2023 high.
 - **Rates tripled in under two years.** The euro area average went from 1.3% in January 2022 to 4% in November 2023. On a €200,000 loan over 25 years, that is about €1,060 a month instead of €780.
 - **Malta barely moved.** Its average rate was 1.6% in January 2022 and has not gone above 2.4% since. It has been the cheapest country since March 2023.
-- **Finland is usually cheapest, until rates rise.** It had the lowest rate in almost two-thirds of the months since 2003, including the record low of 0.7% in April 2021. By October 2023 it was at 4.4%. Nearly all new Finnish home loans have a rate that can change within a year.
+- **Finland is usually cheapest, but not since May 2022.** It had the lowest rate in almost two-thirds of the months since 2003, including the record low of 0.7% in April 2021. By October 2023 it was at 4.4%. Nearly all new Finnish home loans have a rate that can change within a year.
 
 ## Data
 
