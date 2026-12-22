@@ -15,9 +15,17 @@
   ],
   "licenses": [
     {
-      "name": "ECB statistics reuse policy",
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; the ECB's figures remain under the ECB's own reuse policy"
+    }
+  ],
+  "sourceLicenses": [
+    {
+      "name": "ECB-reuse-policy",
       "title": "Policy regarding the reuse of ESCB statistics (free reuse, source to be quoted, statistics not modified)",
-      "path": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+      "path": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "scope": "All ECB figures in this dataset; the ECB does not license them under Creative Commons"
     }
   ],
   "sources": [
