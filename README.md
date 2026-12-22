@@ -1,13 +1,13 @@
-A new home loan in the euro area cost 3.7% a year on average in October 2026, almost three times the rate of early 2022. The average hides a wide spread: about 4.5% in the Baltic states, 4.3% in Germany, 3% in Spain and under 2% in Malta. This dataset gives the average interest rate on new home loans for the euro area and each of its 21 members, by month since January 2003.
+The average interest rate on a new home loan in the euro area was 3.7% in October 2026, almost three times the rate of early 2022. The average hides a wide spread: about 4.5% in the Baltic states, 4.3% in Germany, 3% in Spain and under 2% in Malta. This dataset gives the average interest rate on new home loans for the euro area and each of its 21 members, by month since January 2003 or when a country's figures begin. Fees come on top.
 
 Updated monthly, about a month after each month ends (see Upkeep).
 
 ## What stands out
 
-- **Germany has passed its 2023 peak.** New home loans there reached 4.3% in October 2026, the highest since 2009. It is the only country where the rate is now above its 2023 high.
-- **Rates tripled in under two years.** The euro area average went from 1.3% in January 2022 to 4% in November 2023. On a €200,000 loan over 25 years, that is about €1,060 a month instead of €780.
-- **Malta barely moved.** Its average rate was 1.6% in January 2022 and has not gone above 2.4% since. It has been the cheapest country since March 2023.
-- **Finland is usually cheapest, but not since May 2022.** It had the lowest rate in almost two-thirds of the months since 2003, including the record low of 0.7% in April 2021. By October 2023 it was at 4.4%. Nearly all new Finnish home loans have a rate that can change within a year.
+- **Germany has passed its 2023 peak.** New home loans there reached 4.3% in October 2026, the highest since 2009. It is the only country where the rate is now above its 2023 high, though only just: 4.26% against 4.22%.
+- **Rates tripled in under two years.** The euro area average went from 1.3% in January 2022 to 4% in November 2023. On a €200,000 loan over 25 years, that is about €1,060 a month instead of €780, by our own sums and before fees.
+- **Malta barely moved.** Its average rate was 1.6% in January 2022 and has not gone above 2.4% since. It has had the lowest rate in the euro area since March 2023, but not the lowest cost once fees are added (see Caveats).
+- **Finland usually has the lowest rate, but not since May 2022.** It had the lowest rate in almost two-thirds of the months since 2003, including the record low of 0.7% in April 2021. By October 2023 it was at 4.4%. Nearly all new Finnish home loans have a rate that can change within a year.
 
 ## Data
 
@@ -24,7 +24,8 @@ Updated monthly, about a month after each month ends (see Upkeep).
 ## Caveats
 
 - **Fixed and floating loans are averaged together.** In Finland and the Baltic states almost all new loans have rates that can change within a year, so the average moves sooner when interest rates do. In France and Slovenia almost none do. The ECB publishes the [share by country](https://data.ecb.europa.eu/data/datasets/RAI).
-- **"New" includes renegotiated loans.** A borrower who agrees new terms on an old mortgage counts. Fees are not in the rate.
+- **"New" includes renegotiated loans.** A borrower who agrees new terms on an old mortgage counts.
+- **Fees change the picture.** These are interest rates without charges. The ECB also publishes an [all-in rate](https://data.ecb.europa.eu/data/datasets/MIR) that includes them. In October 2026 it was 3.0% in Malta, 4.3% in Germany and 5.4% in Portugal, the highest of all, where the interest rate alone was 3.2%.
 - **Members change.** The euro area average covers whoever had joined by that month: Croatia comes in from 2023 and Bulgaria from 2026. Most later members start when they joined, though Estonia, Slovenia and Slovakia start earlier. No country has a gap after its first month.
 
 ## Source and licence
