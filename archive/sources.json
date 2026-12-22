@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "mir-house-purchase.csv",
+      "url": "https://data-api.ecb.europa.eu/service/data/MIR/M..B.A2C.AM.R.A.2250.EUR.N?format=csvdata&detail=dataonly",
+      "bytes": 401988,
+      "sha256": "429c3bf7d6d1496ed27b7878bb28ab5583b5c00c03070e0e8d6a329e654f2446"
+    }
+  ]
+}

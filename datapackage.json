@@ -1,0 +1,790 @@
+{
+  "name": "euro-area-mortgage-rates",
+  "title": "Euro Area Mortgage Rates by Country",
+  "description": "Average interest rate on new home loans in every euro area country, by month since 2003. Germany's reached 4.3% in October 2026, its highest since 2009, while a new mortgage in Malta costs under 2%.",
+  "keywords": [
+    "euro area mortgage rates",
+    "mortgage rates by country",
+    "european mortgage rates",
+    "eurozone mortgage rates",
+    "germany mortgage rates",
+    "home loan interest rates",
+    "ecb mortgage rates",
+    "cost of borrowing",
+    "house purchase loans"
+  ],
+  "licenses": [
+    {
+      "name": "ECB statistics reuse policy",
+      "title": "Policy regarding the reuse of ESCB statistics (free reuse, source to be quoted, statistics not modified)",
+      "path": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Central Bank, MFI interest rate statistics (MIR), cost of borrowing for households for house purchase",
+      "path": "https://data.ecb.europa.eu/data/datasets/MIR"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 130,
+    "gate": {
+      "minRows": 5296,
+      "key": [
+        "month",
+        "country_code"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "month",
+      "resources": {
+        "data/wide.csv": {
+          "minRows": 286,
+          "key": "month",
+          "dateField": "month"
+        },
+        "data/latest.csv": {
+          "minRows": 22,
+          "key": "country_code",
+          "dateField": "latest_month"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "Average rate on new home loans, one row per country and month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country in plain English, or Euro area for the average of all members.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Euro area",
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Portugal",
+                "Slovakia",
+                "Slovenia",
+                "Spain"
+              ]
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO country code; U2 is the ECB's code for the euro area.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "U2",
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "EE",
+                "FI",
+                "FR",
+                "DE",
+                "GR",
+                "IE",
+                "IT",
+                "LV",
+                "LT",
+                "LU",
+                "MT",
+                "NL",
+                "PT",
+                "SK",
+                "SI",
+                "ES"
+              ]
+            }
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Average interest rate on new home loans agreed that month, % a year. Blank if the ECB gives no figure.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/wide.csv",
+      "name": "wide",
+      "title": "The same rates, one column per country, ready to chart",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "euro_area",
+            "type": "number",
+            "description": "Euro area average, % a year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "austria",
+            "type": "number",
+            "description": "Austria, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "belgium",
+            "type": "number",
+            "description": "Belgium, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "bulgaria",
+            "type": "number",
+            "description": "Bulgaria, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "croatia",
+            "type": "number",
+            "description": "Croatia, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cyprus",
+            "type": "number",
+            "description": "Cyprus, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "estonia",
+            "type": "number",
+            "description": "Estonia, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "finland",
+            "type": "number",
+            "description": "Finland, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "france",
+            "type": "number",
+            "description": "France, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "germany",
+            "type": "number",
+            "description": "Germany, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "greece",
+            "type": "number",
+            "description": "Greece, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ireland",
+            "type": "number",
+            "description": "Ireland, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "italy",
+            "type": "number",
+            "description": "Italy, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "latvia",
+            "type": "number",
+            "description": "Latvia, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "lithuania",
+            "type": "number",
+            "description": "Lithuania, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "luxembourg",
+            "type": "number",
+            "description": "Luxembourg, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "malta",
+            "type": "number",
+            "description": "Malta, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "netherlands",
+            "type": "number",
+            "description": "Netherlands, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "portugal",
+            "type": "number",
+            "description": "Portugal, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "slovakia",
+            "type": "number",
+            "description": "Slovakia, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "slovenia",
+            "type": "number",
+            "description": "Slovenia, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "spain",
+            "type": "number",
+            "description": "Spain, % a year. Blank before its first month.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/latest.csv",
+      "name": "latest",
+      "title": "Where each country stands now, with its record low and high",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country in plain English, or Euro area for the average of all members.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Euro area",
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Portugal",
+                "Slovakia",
+                "Slovenia",
+                "Spain"
+              ]
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO country code; U2 is the ECB's code for the euro area.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "U2",
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "EE",
+                "FI",
+                "FR",
+                "DE",
+                "GR",
+                "IE",
+                "IT",
+                "LV",
+                "LT",
+                "LU",
+                "MT",
+                "NL",
+                "PT",
+                "SK",
+                "SI",
+                "ES"
+              ]
+            }
+          },
+          {
+            "name": "euro_since",
+            "type": "year",
+            "description": "Year the country adopted the euro."
+          },
+          {
+            "name": "first_month",
+            "type": "yearmonth",
+            "description": "First month with a figure (YYYY-MM)."
+          },
+          {
+            "name": "latest_month",
+            "type": "yearmonth",
+            "description": "Newest month with a figure (YYYY-MM)."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Rate in the newest month, % a year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rate_year_earlier",
+            "type": "number",
+            "description": "Rate 12 months before that, % a year. Blank for a country with less than a year of figures.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "lowest_rate",
+            "type": "number",
+            "description": "Lowest rate in the series, % a year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "lowest_month",
+            "type": "yearmonth",
+            "description": "Month of the lowest rate; the earliest if several tie."
+          },
+          {
+            "name": "highest_rate",
+            "type": "number",
+            "description": "Highest rate in the series, % a year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "highest_month",
+            "type": "yearmonth",
+            "description": "Month of the highest rate; the earliest if several tie."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "rates-since-2003",
+      "title": "German mortgage rates have reached 4.3%, the highest since 2009",
+      "description": "Average interest rate on new home loans by month, %. The euro area average tripled, from 1.3% in January 2022 to 4% in November 2023, then eased and is rising again. Germany is the only country where the rate has now passed its 2023 peak. In Malta it has stayed below 2.4% since 2022.",
+      "resources": [
+        "wide"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) || isNumber(datum.month) ? toDate(datum.month) : toDate(slice(datum.month, 0, 7) + '-01')",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.euro_area)",
+            "as": "Euro area"
+          },
+          {
+            "calculate": "toNumber(datum.germany)",
+            "as": "Germany"
+          },
+          {
+            "calculate": "datum.malta === null || datum.malta === '' || !isValid(datum.malta) ? null : toNumber(datum.malta)",
+            "as": "Malta"
+          },
+          {
+            "calculate": "utcFormat(datum.t, '%B %Y')",
+            "as": "mon"
+          },
+          {
+            "fold": [
+              "Euro area",
+              "Germany",
+              "Malta"
+            ],
+            "as": [
+              "place",
+              "v"
+            ]
+          },
+          {
+            "filter": "datum.v !== null && isValid(datum.v)"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "t",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc",
+              "nice": false
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": 8,
+              "grid": false,
+              "ticks": false,
+              "labelPadding": 8,
+              "labelExpr": "datum.value > now() ? '' : datum.label"
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Interest rate on new home loans (%)",
+            "scale": {
+              "domain": [
+                0,
+                6
+              ]
+            },
+            "axis": {
+              "tickCount": 6,
+              "format": "d"
+            }
+          },
+          "color": {
+            "field": "place",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Euro area",
+                "Germany",
+                "Malta"
+              ],
+              "range": [
+                "#111827",
+                "#2563eb",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "mon",
+                  "title": "Month"
+                },
+                {
+                  "field": "place",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "Rate (%)",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "toNumber(datum.t) === toNumber(datum.last)"
+              },
+              {
+                "calculate": "datum.place + ' ' + format(datum.v, '.1f') + '%'",
+                "as": "lab"
+              },
+              {
+                "calculate": "utcOffset('year', datum.t, 5)",
+                "as": "edge"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 6,
+                  "fontSize": 13,
+                  "fontWeight": "bold"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              },
+              {
+                "mark": {
+                  "type": "point",
+                  "opacity": 0
+                },
+                "encoding": {
+                  "x": {
+                    "field": "edge",
+                    "type": "temporal"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest-rate-by-country",
+      "title": "A new mortgage costs about 4.5% in the Baltics and under 2% in Malta",
+      "description": "Average interest rate on new home loans in October 2026, %, by country. The euro area average is 3.7%. Neighbours can be far apart: a new home loan costs 4.3% in Germany and 3.2% in France. How long a rate is fixed for varies a lot by country, so these are not like for like.",
+      "resources": [
+        "latest"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 21
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum.rate)",
+            "as": "v"
+          },
+          {
+            "calculate": "format(datum.v, '.2f') + '%'",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.country_code === 'U2' ? 'Euro area average' : datum.country",
+            "as": "place"
+          },
+          {
+            "calculate": "isDate(datum.latest_month) || isNumber(datum.latest_month) ? utcFormat(toDate(datum.latest_month), '%B %Y') : utcFormat(toDate(slice(datum.latest_month, 0, 7) + '-01'), '%B %Y')",
+            "as": "mon"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "place",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6,
+              "labelLimit": 200
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Interest rate on new home loans (%)",
+            "scale": {
+              "domain": [
+                0,
+                5
+              ]
+            },
+            "axis": {
+              "tickCount": 5,
+              "format": "d",
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.country_code === 'U2'",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "place",
+                  "title": "Country"
+                },
+                {
+                  "field": "mon",
+                  "title": "Month"
+                },
+                {
+                  "field": "v",
+                  "title": "Rate (%)",
+                  "format": ".2f"
+                },
+                {
+                  "field": "rate_year_earlier",
+                  "title": "A year earlier (%)"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
