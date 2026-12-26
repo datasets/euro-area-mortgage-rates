@@ -637,10 +637,6 @@
               {
                 "calculate": "datum.place + ' ' + format(datum.v, '.1f') + '%'",
                 "as": "lab"
-              },
-              {
-                "calculate": "utcOffset('year', datum.t, 5)",
-                "as": "edge"
               }
             ],
             "layer": [
@@ -655,18 +651,6 @@
                 "encoding": {
                   "text": {
                     "field": "lab"
-                  }
-                }
-              },
-              {
-                "mark": {
-                  "type": "point",
-                  "opacity": 0
-                },
-                "encoding": {
-                  "x": {
-                    "field": "edge",
-                    "type": "temporal"
                   }
                 }
               }
